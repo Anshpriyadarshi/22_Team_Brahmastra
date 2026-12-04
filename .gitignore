@@ -1,0 +1,46 @@
+# CabSense .gitignore
+# Keeps local development files out of the repository.
+# Note: .gitignore does not remove files that were already committed.
+
+# AI agent configuration and development instructions (kept in the team's private backup)
+.claude/
+AGENTS.md
+CABSENSE.txt
+
+# Editor and operating system files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Private configuration and credentials (CabSense needs none)
+.env
+.env.*
+*.local.json
+*.pem
+*.key
+
+# Python cache (tools/serve.py)
+__pycache__/
+*.py[cod]
+
+# Node.js (only used to run tests and the data generator; no packages are installed)
+node_modules/
+npm-debug.log*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Backups, distribution packages and unused media
+*-Backup-*/
+CabSense-Distribution/
+*.zip
+references/
+assets/video/
+*.mp4
