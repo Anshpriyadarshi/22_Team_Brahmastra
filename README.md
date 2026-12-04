@@ -20,7 +20,7 @@ It is a **frontend-only hackathon MVP**. Everything runs in the web browser. Peo
 | Member | Name | Module | Branch |
 |---|---|---|---|
 | Member 1 (team leader) | `Angel Patel` | Onboarding | `feature/onboarding` |
-| Member 2 | `Ansh Priyadarsh` | Planning | `feature/planning` |
+| Member 2 | `Ansh Priyadarshi` | Planning | `feature/planning` |
 | Member 3 | `Neel Parmar` | Journey | `feature/journey` |
 | Member 4 | `Prakhar Kulshrestha` | Monitoring | `feature/monitoring` |
 
