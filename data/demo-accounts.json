@@ -1,0 +1,20 @@
+[
+ {
+  "email": "manager@cabsense.demo",
+  "role": "manager",
+  "name": "Neha Kapadia",
+  "linkedId": null
+ },
+ {
+  "email": "employee@cabsense.demo",
+  "role": "employee",
+  "name": "Rohan Nair",
+  "linkedId": "E0001"
+ },
+ {
+  "email": "driver@cabsense.demo",
+  "role": "driver",
+  "name": "Ramesh Iyer",
+  "linkedId": "D001"
+ }
+]
