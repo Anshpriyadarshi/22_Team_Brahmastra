@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My ride | CabSense</title>
+  <script>try { var t = JSON.parse(localStorage.getItem("cs.theme")); document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light"); } catch (e) {}</script>
+  <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dash.css">
+</head>
+<body class="dash">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="app mobile">
+    <div class="main">
+      <header class="topbar">
+        <span data-logo="index.html"></span>
+        <h1 id="viewTitle" class="visually-hidden">Home</h1>
+        <div class="clock" style="margin-left:auto"><span class="label-sim">Simulated</span><span class="num" id="clockTime">--</span><span class="sim-tag" id="clockState"></span></div>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><span data-icon="theme"></span></button>
+      </header>
+      <div id="content">
+        <section class="view" id="view-home" data-title="Home"></section>
+        <section class="view" id="view-ride" data-title="My ride" hidden></section>
+        <section class="view" id="view-tracking" data-title="Tracking" hidden>
+          <div class="panel-head"><h2 style="font-size:var(--step-3)">Tracking</h2><span class="label-sim">Simulated GPS, not a real cab</span></div>
+          <div class="panel" style="padding:0"><div class="map" id="empMap" style="height:52svh;min-height:340px" role="region" aria-label="Map of your cab"></div></div>
+          <div class="panel" id="trackInfo"></div>
+        </section>
+        <section class="view" id="view-notifications" data-title="Notifications" hidden></section>
+        <section class="view" id="view-profile" data-title="Profile" hidden></section>
+      </div>
+    </div>
+    <nav class="tabbar" aria-label="Rider sections">
+      <a href="#home" data-nav="home"><span data-icon="home"></span>Home</a>
+      <a href="#ride" data-nav="ride"><span data-icon="cab"></span>My ride</a>
+      <a href="#tracking" data-nav="tracking"><span data-icon="pin"></span>Tracking</a>
+      <a href="#notifications" data-nav="notifications"><span data-icon="bell"></span>Alerts</a>
+      <a href="#profile" data-nav="profile"><span data-icon="user"></span>Profile</a>
+    </nav>
+  </div>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="data/dataset.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/controls.js"></script>
+  <script src="js/core/theme.js"></script>
+  <script src="js/algorithms/distance.js"></script>
+  <script src="js/algorithms/grouping.js"></script>
+  <script src="js/algorithms/routing.js"></script>
+  <script src="js/algorithms/scheduling.js"></script>
+  <script src="js/algorithms/allocation.js"></script>
+  <script src="js/algorithms/explanations.js"></script>
+  <script src="js/algorithms/planner.js"></script>
+  <script src="js/algorithms/detection.js"></script>
+  <script src="js/algorithms/analytics.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/simulation/simulator.js"></script>
+  <script src="js/maps/map.js"></script>
+  <script src="js/pages/dash-common.js"></script>
+  <script src="js/pages/employee.js"></script>
+</body>
+</html>
