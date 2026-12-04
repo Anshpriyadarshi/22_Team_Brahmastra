@@ -19,10 +19,10 @@ It is a **frontend-only hackathon MVP**. Everything runs in the web browser. Peo
 
 | Member | Name | Module | Branch |
 |---|---|---|---|
-| Member 1 (team leader) | `<MEMBER_1_NAME>` | Onboarding | `feature/onboarding` |
-| Member 2 | `<MEMBER_2_NAME>` | Planning | `feature/planning` |
-| Member 3 | `<MEMBER_3_NAME>` | Journey | `feature/journey` |
-| Member 4 | `<MEMBER_4_NAME>` | Monitoring | `feature/monitoring` |
+| Member 1 (team leader) | `Angel Patel` | Onboarding | `feature/onboarding` |
+| Member 2 | `Ansh Priyadarsh` | Planning | `feature/planning` |
+| Member 3 | `Neel Parmar` | Journey | `feature/journey` |
+| Member 4 | `Prakhar Kulshrestha` | Monitoring | `feature/monitoring` |
 
 Member names are placeholders. The team leader replaces them before the final pull request is merged.
 
