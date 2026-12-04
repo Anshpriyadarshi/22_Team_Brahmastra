@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up | CabSense</title>
+  <script>try { var t = JSON.parse(localStorage.getItem("cs.theme")); document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light"); } catch (e) {}</script>
+  <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#signupForm">Skip to form</a>
+  <div class="auth">
+    <aside class="auth-visual">
+      <svg class="av-art" data-auth-art viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <span data-logo="index.html"></span>
+      <p class="av-quote"><span>Join the</span><span>ride plan.</span></p>
+      <p class="av-foot">Your demo account is saved in this browser only.</p>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-top">
+        <a class="btn btn-small btn-ghost" href="index.html">Home</a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><span data-icon="theme"></span></button>
+      </div>
+      <div>
+        <h1>Sign up</h1>
+        <p class="lede">Create a demo account. Use any fictional details.</p>
+      </div>
+      <div class="form-message" id="formMessage" role="alert" hidden></div>
+      <form class="auth-form" id="signupForm" novalidate>
+        <div class="field" data-field="name">
+          <label for="name">Full name</label>
+          <input class="input" type="text" id="name" name="name" autocomplete="name" required>
+          <p class="error-text" id="nameError"></p>
+        </div>
+        <div class="field" data-field="email">
+          <label for="email">Email address</label>
+          <input class="input" type="email" id="email" name="email" autocomplete="username" required>
+          <p class="error-text" id="emailError"></p>
+        </div>
+        <div class="field" data-field="password">
+          <label for="password">Demo password</label>
+          <div class="pw-wrap">
+            <input class="input" type="password" id="password" name="password" autocomplete="new-password" required minlength="6">
+            <button class="pw-toggle" type="button" data-pw-toggle="password" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+          <p class="hint">At least 6 characters. Do not use a real password.</p>
+          <p class="error-text" id="passwordError"></p>
+        </div>
+        <div class="field" data-field="confirm">
+          <label for="confirm">Confirm password</label>
+          <input class="input" type="password" id="confirm" name="confirm" autocomplete="new-password" required>
+          <p class="error-text" id="confirmError"></p>
+        </div>
+        <fieldset class="field" data-field="role" style="border:0;padding:0;margin:0">
+          <legend style="font-weight:700;font-size:var(--step--1);margin-bottom:6px">Role</legend>
+          <div class="role-pick">
+            <label><input type="radio" name="role" value="employee" checked>Employee</label>
+            <label><input type="radio" name="role" value="driver">Driver</label>
+            <label><input type="radio" name="role" value="manager">Transport manager</label>
+          </div>
+          <p class="error-text" id="roleError"></p>
+        </fieldset>
+        <button class="btn btn-lime" type="submit">Create account</button>
+        <p class="switch-link">Already have an account? <a href="login.html">Log in</a></p>
+      </form>
+    </main>
+  </div>
+
+  <script src="data/dataset.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/controls.js"></script>
+  <script src="js/core/theme.js"></script>
+  <script src="js/algorithms/distance.js"></script>
+  <script src="js/algorithms/grouping.js"></script>
+  <script src="js/algorithms/routing.js"></script>
+  <script src="js/algorithms/scheduling.js"></script>
+  <script src="js/algorithms/allocation.js"></script>
+  <script src="js/algorithms/planner.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="js/pages/auth-pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CabSense | Shared cabs, planned and explained</title>
+  <meta name="description" content="CabSense plans shared employee cabs for every shift, explains each pickup time and warns the transport desk when a cab is late or off route.">
+  <script>
+    // Apply the saved theme before the first paint (no flash of the wrong theme).
+    try { var t = JSON.parse(localStorage.getItem("cs.theme")); document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light"); } catch (e) {}
+    // Decide before paint if the intro should play (once per browser session).
+    try { if (!sessionStorage.getItem("cs.introSeen") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro-pending"); } catch (e) {}
+  </script>
+  <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="landing">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Opening animation: original SVG artwork driven by GSAP (timeline) and Anime.js (logo route). Plays once per session. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-stage">
+      <!-- Panel 1: taxi side view, revealed by a tall rectangular mask -->
+      <figure class="ip ip-a"><div class="ip-art">
+        <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice">
+          <rect class="c-inv" width="240" height="160"/>
+          <path class="c-line" d="M0 128 H240"/>
+          <path class="c-line" d="M0 140 H60 M90 140 H150 M180 140 H240" stroke-dasharray="14 10"/>
+          <path class="c-body" d="M18 116 V96 Q20 86 32 84 L70 80 L94 58 Q99 53 107 53 H158 Q166 53 172 59 L196 81 L214 85 Q226 88 226 99 V116 Z"/>
+          <path class="c-glass" d="M100 62 H128 V80 H80 Z M134 62 H158 Q162 62 166 66 L180 80 H134 Z"/>
+          <rect class="c-sign" x="112" y="40" width="34" height="12"/>
+          <text class="c-signtext" x="129" y="49.5" text-anchor="middle">TAXI</text>
+          <path class="c-check" d="M30 100 h12 v6 h-12z M54 100 h12 v6 h-12z M78 100 h12 v6 h-12z M102 100 h12 v6 h-12z M126 100 h12 v6 h-12z M150 100 h12 v6 h-12z M174 100 h12 v6 h-12z M198 100 h12 v6 h-12z"/>
+          <circle class="c-wheel" cx="64" cy="118" r="15"/><circle class="c-hub" cx="64" cy="118" r="5"/>
+          <circle class="c-wheel" cx="184" cy="118" r="15"/><circle class="c-hub" cx="184" cy="118" r="5"/>
+        </svg>
+      </div></figure>
+      <!-- Panel 2: commuter stepping into a shared cab, square mask -->
+      <figure class="ip ip-b"><div class="ip-art">
+        <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+          <rect class="c-lime" width="200" height="200"/>
+          <path class="c-ink" d="M86 40 H196 V170 H86 Z"/>
+          <path class="c-door" d="M86 64 L58 76 V170 H86 Z"/>
+          <path class="c-limeline" d="M100 58 H182 V104 H100 Z"/>
+          <circle class="c-ink" cx="40" cy="70" r="13"/>
+          <path class="c-ink" d="M28 88 Q40 82 52 88 L58 132 H44 L42 176 H34 L32 132 H22 Z"/>
+          <rect class="c-ink" x="8" y="110" width="16" height="22" rx="2"/>
+          <path class="c-ink" d="M52 96 L70 112 L66 117 L48 104 Z"/>
+        </svg>
+      </div></figure>
+      <!-- Panel 3: cab front view, circular mask -->
+      <figure class="ip ip-c"><div class="ip-art">
+        <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+          <rect class="c-mid" width="200" height="200"/>
+          <path class="c-body" d="M38 150 V108 L56 70 Q60 62 70 62 H130 Q140 62 144 70 L162 108 V150 Z"/>
+          <path class="c-glass" d="M64 74 H136 L150 104 H50 Z"/>
+          <rect class="c-sign" x="80" y="46" width="40" height="14"/>
+          <circle class="c-light" cx="60" cy="126" r="10"/><circle class="c-light" cx="140" cy="126" r="10"/>
+          <rect class="c-ink" x="82" y="120" width="36" height="14"/>
+          <rect class="c-ink" x="42" y="150" width="22" height="18"/><rect class="c-ink" x="136" y="150" width="22" height="18"/>
+        </svg>
+      </div></figure>
+      <!-- Kinetic words -->
+      <p class="intro-words"><span>Pick up.</span><span>Share.</span><span>Arrive.</span></p>
+      <!-- Logo reveal -->
+      <div class="intro-logo">
+        <svg class="intro-mark" viewBox="0 0 40 40">
+          <path class="im-route" d="M9 8.5h15a6.5 6.5 0 010 13H16a6.5 6.5 0 000 13h14" fill="none" stroke-width="4.2" stroke-linecap="square"/>
+          <circle class="im-dot" cx="9" cy="8.5" r="5" stroke-width="2.6"/>
+          <rect class="im-end" x="27.5" y="29.5" width="10" height="10"/>
+        </svg>
+        <p class="intro-word"><span>C</span><span>a</span><span>b</span><b><span>S</span><span>e</span><span>n</span><span>s</span><span>e</span></b></p>
+      </div>
+    </div>
+    <div class="intro-wipe"></div>
+    <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
+  </div>
+
+  <header class="site-nav" id="top">
+    <span data-logo="index.html"></span>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#explore">Explore demo</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-login" href="login.html">Log in</a>
+      <a class="btn btn-small btn-lime magnetic" href="signup.html">Sign up</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+        <span data-icon="theme"></span>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="fullMenu" aria-label="Open menu">
+        <span class="burger"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen menu -->
+  <div class="full-menu" id="fullMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="fm-inner">
+      <ol class="fm-links">
+        <li><a href="#top" data-close>Home</a></li>
+        <li><a href="#about" data-close>About</a></li>
+        <li><a href="#features" data-close>Features</a></li>
+        <li><a href="#how" data-close>How it works</a></li>
+        <li><a href="#explore" data-close>Explore demo</a></li>
+      </ol>
+      <div class="fm-side">
+        <p>Open a workspace</p>
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Create a demo account</a>
+        <button type="button" class="fm-close btn btn-lime" id="menuClose">Close menu</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <svg class="hero-city" id="heroCity" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="hero-copy">
+        <h1 class="hero-title" id="heroTitle">
+          <span class="line"><span class="word">Who</span> <span class="word">rides.</span></span>
+          <span class="line"><span class="word">When.</span></span>
+          <span class="line"><span class="word">Why.</span></span>
+        </h1>
+        <div class="hero-side">
+          <p class="hero-lede">CabSense plans shared cabs for every shift, tells each rider why their pickup is set, and warns the transport desk when a cab runs late or off route.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-lime magnetic" href="#explore" data-cursor="Go">Explore the demo</a>
+            <a class="btn btn-ghost magnetic" href="login.html">Log in</a>
+          </div>
+        </div>
+      </div>
+      <dl class="hero-ticker" id="heroTicker" aria-label="Today's demo plan">
+        <div><dt>Riders planned</dt><dd class="num" data-stat="assigned">--</dd></div>
+        <div><dt>Cab trips</dt><dd class="num" data-stat="trips">--</dd></div>
+        <div><dt>Shifts</dt><dd class="num" data-stat="shifts">--</dd></div>
+        <div><dt>Plan built in</dt><dd class="num" data-stat="ms">--</dd></div>
+      </dl>
+    </section>
+
+    <!-- PROBLEM -> SOLUTION (pinned scroll story) -->
+    <section class="story" id="about" aria-labelledby="storyTitle">
+      <div class="story-pin">
+        <div class="story-text">
+          <h2 id="storyTitle" class="visually-hidden">From a spreadsheet to a plan</h2>
+          <p class="story-line is-on" data-step="0"><span>Hundreds of people.</span> <span>Three shifts.</span> <span>One spreadsheet.</span></p>
+          <p class="story-line" data-step="1">CabSense groups people who live close and start together.</p>
+          <p class="story-line" data-step="2">Then it gives every group one cab and one route, in pickup order.</p>
+          <p class="story-line" data-step="3">And it sets each pickup time backward from the shift.</p>
+        </div>
+        <svg class="story-map" id="storyMap" viewBox="0 0 1000 620" aria-label="Illustration: scattered riders become grouped cab routes" role="img"></svg>
+        <div class="story-progress" aria-hidden="true"><i id="storyBar"></i></div>
+      </div>
+    </section>
+
+    <!-- KINETIC STRIP -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee-row" data-dir="-1"><span>Optimize</span><span class="o">Explain</span><span>Monitor</span><span class="o">Alert</span><span>Optimize</span><span class="o">Explain</span><span>Monitor</span><span class="o">Alert</span></div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="caps" id="features" aria-labelledby="capsTitle">
+      <h2 id="capsTitle" class="caps-title">Four jobs. Done every shift.</h2>
+
+      <article class="cap cap-optimize">
+        <div class="cap-word"><h3>Optimize</h3></div>
+        <div class="cap-body">
+          <p>Riders are grouped by shift, workplace and distance. Each group gets the smallest free cab that fits, and no cab is ever over capacity.</p>
+          <ul class="cap-figures" id="capFigures">
+            <li><b class="num" data-stat="groups">--</b><span>groups</span></li>
+            <li><b class="num" data-stat="occupancy">--</b><span>seats filled</span></li>
+            <li><b class="num" data-stat="unallocated">--</b><span>riders without a seat, each with a reason</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="cap cap-explain">
+        <h3>Explain</h3>
+        <div class="receipt" id="receipt" aria-live="polite">
+          <p class="r-who" id="rWho">Loading a real rider from the demo plan</p>
+          <div class="r-sum">
+            <span class="num" id="rShift">--</span>
+            <span class="op">minus</span><span class="num" id="rBuffer">--</span>
+            <span class="op">minus</span><span class="num" id="rRide">--</span>
+            <span class="op eq">is</span><span class="num r-result" id="rPickup">--</span>
+          </div>
+          <p class="r-note" id="rNote"></p>
+        </div>
+      </article>
+
+      <article class="cap cap-monitor">
+        <div class="mon-copy">
+          <h3>Monitor</h3>
+          <p>Every cab is followed along its planned route. Stops, riders on board and the arrival estimate update as the cab moves.</p>
+        </div>
+        <svg class="mon-route" id="monRoute" viewBox="0 0 800 260" aria-hidden="true">
+          <path id="monPath" d="M30 200 C 140 200, 160 70, 280 80 S 430 210, 540 170 S 700 60, 770 70" fill="none"/>
+          <g class="mon-stops"><circle cx="30" cy="200" r="9"/><circle cx="280" cy="80" r="9"/><circle cx="540" cy="170" r="9"/></g>
+          <rect class="mon-work" x="756" y="56" width="28" height="28"/>
+          <g id="monCab" class="mon-cab"><rect x="-16" y="-10" width="32" height="20" rx="3"/><rect x="-6" y="-15" width="12" height="5"/></g>
+        </svg>
+      </article>
+
+      <article class="cap cap-alert">
+        <h3>Alert</h3>
+        <div class="alert-demo">
+          <p class="ad-type">Example alert: Cab delay</p>
+          <p class="ad-msg">GJ 01 BD 1073 is <span class="num" id="adMins">12</span> minutes late.</p>
+          <p class="ad-note">Found by comparing the planned pickup with the live estimate. The 3 riders on board are told at the same moment.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how" aria-labelledby="howTitle">
+      <h2 id="howTitle">How a plan is made</h2>
+      <div class="how-track">
+        <svg class="how-line" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path id="howPath" d="M20 0 V1000"/></svg>
+        <ol class="how-steps">
+          <li><h3>Read locations and shifts</h3><p>Each rider has a pickup point, a shift and a workplace.</p></li>
+          <li><h3>Group riders</h3><p>Same shift, same workplace, homes within a few kilometres.</p></li>
+          <li><h3>Assign cabs</h3><p>Smallest free cab that fits. Large groups are split. Nobody is double booked.</p></li>
+          <li><h3>Plan the route</h3><p>Start at the farthest rider and always drive to the nearest next stop. Road times come from OSRM.</p></li>
+          <li><h3>Set pickup times</h3><p>Count back from the shift start, the arrival buffer and the rest of the ride.</p></li>
+          <li><h3>Follow the cabs</h3><p>Live positions are checked against the plan every few seconds.</p></li>
+          <li><h3>Warn early</h3><p>Late cabs, wrong roads and lost signals reach the transport desk and the riders.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- THREE WORKSPACES -->
+    <section class="roles" aria-labelledby="rolesTitle">
+      <h2 id="rolesTitle">One plan. Three screens.</h2>
+      <div class="role role-manager">
+        <div class="role-copy"><h3>Transport desk</h3><p>Plan every shift, watch every cab and act on alerts.</p></div>
+        <!-- Preview of the transport desk. Numbers come from the real demo plan (data-stat);
+             the map and the delay card are an illustration. -->
+        <div class="role-shot shot-manager" aria-hidden="true">
+          <div class="sm-top">
+            <span class="sm-dots"><i></i><i></i><i></i></span>
+            <span class="sm-title">Transport desk</span>
+            <span class="sm-live"><i></i>Live</span>
+          </div>
+          <div class="sm-body">
+            <div class="sm-map">
+              <!-- The drawing is kept inside x 50-350, y 80-290 of a 400 x 360 frame, so "slice"
+                   cropping only ever removes empty margin (square map on laptops, wide map on phones). -->
+              <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="smGrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" class="sm-grid"/></pattern>
+                </defs>
+                <rect width="400" height="360" fill="url(#smGrid)"/>
+                <path class="sm-river" d="M262 -10 C 236 90, 298 160, 250 240 S 238 330, 262 380"/>
+                <path class="sm-road" d="M-10 104 L410 126 M-10 266 L410 238 M108 -10 L128 370 M336 -10 L352 370"/>
+                <path class="sm-other" d="M62 112 L130 128 L205 138 L300 150"/>
+                <path class="sm-other" d="M342 282 L330 232 L316 188 L300 150"/>
+                <path class="sm-casing" d="M70 268 L136 234 L202 212 L254 184 L300 150"/>
+                <path class="sm-route" id="smRoute" d="M70 268 L136 234 L202 212 L254 184 L300 150"/>
+                <g class="sm-stops">
+                  <circle cx="70" cy="268" r="9"/><text x="70" y="272">1</text>
+                  <circle cx="136" cy="234" r="9"/><text x="136" y="238">2</text>
+                  <circle cx="202" cy="212" r="9"/><text x="202" y="216">3</text>
+                  <circle cx="254" cy="184" r="9"/><text x="254" y="188">4</text>
+                </g>
+                <rect class="sm-work" x="290" y="140" width="20" height="20"/>
+                <g id="smCab" class="sm-cab" transform="translate(136 234)">
+                  <circle class="sm-pulse" r="14"/>
+                  <rect x="-7" y="-11" width="14" height="22" rx="4"/>
+                  <rect class="sm-sign" x="-3.5" y="-3" width="7" height="4" rx="1"/>
+                </g>
+              </svg>
+              <span class="sm-chip">Morning shift</span>
+              <span class="sm-chip sm-chip-gps">Simulated GPS</span>
+            </div>
+            <div class="sm-side">
+              <div class="sm-stat"><b data-stat="trips">--</b><span>Cab trips</span></div>
+              <div class="sm-stat"><b data-stat="occupancy">--</b><span>Seats filled</span></div>
+              <div class="sm-alert"><span>Cab delay</span><b>7 min late</b><small>Example alert</small></div>
+              <div class="sm-stat sm-lime"><b data-stat="assigned">--</b><span>Riders planned</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="role role-employee">
+        <div class="role-shot shot-employee" aria-hidden="true">
+          <p class="se-label">Your pickup</p><p class="se-time num">8:15 AM</p>
+          <p class="se-sub">Stop 2 of 4</p><div class="se-bar"><i></i></div>
+        </div>
+        <div class="role-copy"><h3>Rider</h3><p>See your cab, your co-riders and exactly why your pickup is at that time.</p></div>
+      </div>
+      <div class="role role-driver">
+        <div class="role-copy"><h3>Driver</h3><p>Big buttons, one route, the next stop first.</p></div>
+        <div class="role-shot shot-driver" id="driverDemo" role="group" aria-label="Try the driver buttons with riders from the demo plan">
+          <p class="sd-next" id="sdStop">Next stop</p>
+          <p class="sd-name" id="sdName">Satellite</p>
+          <p class="sd-rider" id="sdRider"></p>
+          <button class="sd-btn" type="button" data-sd="picked">Picked up</button>
+          <button class="sd-btn alt" type="button" data-sd="absent">Absent</button>
+          <button class="sd-btn sd-again" type="button" data-sd="reset" hidden>Start again</button>
+          <div class="sd-bar" aria-hidden="true"><i id="sdBar"></i></div>
+          <p class="sd-count" id="sdCount" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SHOWCASE: real scheduling engine -->
+    <section class="showcase" aria-labelledby="showTitle">
+      <div class="show-head">
+        <h2 id="showTitle">Try it: move the buffer, watch the pickup move.</h2>
+        <p>This uses the real scheduling engine and a real trip from the demo plan.</p>
+      </div>
+      <div class="show-grid">
+        <form class="show-controls" id="showForm" onsubmit="return false">
+          <div class="field">
+            <label for="showRider">Rider</label>
+            <select class="select" id="showRider"></select>
+          </div>
+          <div class="field">
+            <label for="showBuffer">Arrive early by <output id="showBufferOut" class="num">10</output> min</label>
+            <input type="range" id="showBuffer" min="0" max="30" step="5" value="10">
+          </div>
+          <div class="field">
+            <label for="showShift">Shift starts at</label>
+            <input class="input" type="time" id="showShift" value="09:00">
+          </div>
+        </form>
+        <div class="show-result" aria-live="polite">
+          <p class="sr-label">Pickup time</p>
+          <p class="sr-time num" id="showPickup">--</p>
+          <ol class="sr-steps" id="showSteps"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE -->
+    <section class="explore" id="explore" aria-labelledby="exploreTitle">
+      <h2 id="exploreTitle">Open a workspace</h2>
+      <p class="explore-note">No sign-up needed. Each button logs you in to a fictional demo account. Do not enter real passwords anywhere on this site.</p>
+      <div class="explore-grid">
+        <button class="explore-card magnetic" type="button" data-demo="manager" data-cursor="Open">
+          <span class="ec-role">Transport manager</span><span class="ec-desc">Plan routes, run the simulator, handle alerts</span>
+        </button>
+        <button class="explore-card magnetic" type="button" data-demo="employee" data-cursor="Open">
+          <span class="ec-role">Employee</span><span class="ec-desc">See your ride and why your pickup is set</span>
+        </button>
+        <button class="explore-card magnetic" type="button" data-demo="driver" data-cursor="Open">
+          <span class="ec-role">Driver</span><span class="ec-desc">Start the trip and mark riders</span>
+        </button>
+      </div>
+      <p class="explore-creds">Or log in with <b>manager@cabsense.demo</b>, <b>employee@cabsense.demo</b> or <b>driver@cabsense.demo</b> and the password <b>demo1234</b>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="f-big" aria-hidden="true">CabSense</div>
+    <div class="f-row">
+      <span data-logo="index.html"></span>
+      <nav aria-label="Footer">
+        <a href="#about">About</a><a href="#features">Features</a><a href="#how">How it works</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a>
+      </nav>
+      <p>Built by Team BRAHMASTRA for HackManthan 2026, PS-22. All people and records are fictional.</p>
+    </div>
+  </footer>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/anime.min.js"></script>
+  <script src="data/dataset.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/controls.js"></script>
+  <script src="js/core/theme.js"></script>
+  <script src="js/algorithms/distance.js"></script>
+  <script src="js/algorithms/grouping.js"></script>
+  <script src="js/algorithms/routing.js"></script>
+  <script src="js/algorithms/scheduling.js"></script>
+  <script src="js/algorithms/allocation.js"></script>
+  <script src="js/algorithms/explanations.js"></script>
+  <script src="js/algorithms/planner.js"></script>
+  <script src="js/algorithms/analytics.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/animations/intro.js"></script>
+  <script src="js/animations/cursor.js"></script>
+  <script src="js/pages/landing.js"></script>
+</body>
+</html>
