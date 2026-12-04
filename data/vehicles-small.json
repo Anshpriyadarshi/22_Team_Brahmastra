@@ -1,0 +1,162 @@
+[
+ {
+  "id": "V001",
+  "registration": "GJ 01 BD 1073",
+  "type": "SUV",
+  "capacity": 6,
+  "driverId": "D001",
+  "available": true,
+  "lat": 23.0154,
+  "lng": 72.55874
+ },
+ {
+  "id": "V002",
+  "registration": "GJ 01 CG 1146",
+  "type": "Van",
+  "capacity": 8,
+  "driverId": "D002",
+  "available": true,
+  "lat": 23.07365,
+  "lng": 72.65549
+ },
+ {
+  "id": "V003",
+  "registration": "GJ 01 DJ 1219",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D003",
+  "available": true,
+  "lat": 23.0924,
+  "lng": 72.59492
+ },
+ {
+  "id": "V004",
+  "registration": "GJ 01 EM 1292",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D004",
+  "available": true,
+  "lat": 23.00345,
+  "lng": 72.46069
+ },
+ {
+  "id": "V005",
+  "registration": "GJ 01 FP 1365",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D005",
+  "available": true,
+  "lat": 23.04897,
+  "lng": 72.51311
+ },
+ {
+  "id": "V006",
+  "registration": "GJ 01 GS 1438",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D006",
+  "available": true,
+  "lat": 23.03953,
+  "lng": 72.56296
+ },
+ {
+  "id": "V007",
+  "registration": "GJ 01 HV 1511",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D007",
+  "available": true,
+  "lat": 23.04682,
+  "lng": 72.53187
+ },
+ {
+  "id": "V008",
+  "registration": "GJ 01 IY 1584",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D008",
+  "available": true,
+  "lat": 23.03293,
+  "lng": 72.56447
+ },
+ {
+  "id": "V009",
+  "registration": "GJ 01 JB 1657",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D009",
+  "available": true,
+  "lat": 23.04648,
+  "lng": 72.50841
+ },
+ {
+  "id": "V010",
+  "registration": "GJ 01 KE 1730",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D010",
+  "available": true,
+  "lat": 23.11161,
+  "lng": 72.5889
+ },
+ {
+  "id": "V011",
+  "registration": "GJ 01 LH 1803",
+  "type": "SUV",
+  "capacity": 6,
+  "driverId": "D011",
+  "available": true,
+  "lat": 23.0134,
+  "lng": 72.56304
+ },
+ {
+  "id": "V012",
+  "registration": "GJ 01 MK 1876",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D012",
+  "available": true,
+  "lat": 23.10053,
+  "lng": 72.54012
+ },
+ {
+  "id": "V013",
+  "registration": "GJ 01 NN 1949",
+  "type": "SUV",
+  "capacity": 6,
+  "driverId": "D013",
+  "available": true,
+  "lat": 23.09113,
+  "lng": 72.59365
+ },
+ {
+  "id": "V014",
+  "registration": "GJ 01 OQ 2022",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D014",
+  "available": true,
+  "lat": 23.03426,
+  "lng": 72.55581
+ },
+ {
+  "id": "V015",
+  "registration": "GJ 01 PT 2095",
+  "type": "Van",
+  "capacity": 8,
+  "driverId": "D015",
+  "available": true,
+  "lat": 23.031,
+  "lng": 72.51328
+ },
+ {
+  "id": "V016",
+  "registration": "GJ 01 QW 2168",
+  "type": "Sedan",
+  "capacity": 4,
+  "driverId": "D016",
+  "available": true,
+  "lat": 23.05731,
+  "lng": 72.55435
+ }
+]

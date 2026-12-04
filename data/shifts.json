@@ -1,0 +1,23 @@
+[
+ {
+  "id": "S1",
+  "name": "Morning",
+  "start": 540,
+  "end": 1080,
+  "bufferMin": 10
+ },
+ {
+  "id": "S2",
+  "name": "Afternoon",
+  "start": 840,
+  "end": 1380,
+  "bufferMin": 10
+ },
+ {
+  "id": "S3",
+  "name": "Night",
+  "start": 1320,
+  "end": 420,
+  "bufferMin": 15
+ }
+]
